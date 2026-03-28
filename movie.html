@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ECLIPSE — Official Movie Site</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --crimson: #8b1a1a;
+      --deep: #0a0608;
+      --charcoal: #1a1218;
+      --smoke: #2e2530;
+      --text: #e8e0d8;
+      --muted: #9a8f8a;
+      --font-title: 'Bebas Neue', sans-serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,6,8,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: var(--font-title);
+      font-size: 1.6rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ───── HERO ───── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6rem 5vw 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(139,26,26,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 50%),
+        linear-gradient(160deg, #1a0e14 0%, #0a0608 40%, #120810 100%);
+      z-index: 0;
+    }
+
+    /* Film-grain overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Decorative vertical lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      left: 5vw;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      opacity: 0.25;
+      z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(5rem, 14vw, 12rem);
+      line-height: 0.88;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 0.3em;
+    }
+
+    h1.hero-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+      max-width: 500px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-rating {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.4rem 0.8rem;
+    }
+
+    .hero-year {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+    }
+
+    .hero-genre {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .btn-group { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gold);
+      color: var(--deep);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 0 30px rgba(201,168,76,0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(201,168,76,0.4);
+    }
+
+    .btn-primary svg { width: 14px; height: 14px; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border: 1px solid rgba(232,224,216,0.2);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-hint span {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ───── SECTION SHARED ───── */
+    section { padding: 7rem 5vw; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ───── ABOUT ───── */
+    .about {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: 'ECLIPSE';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-title);
+      font-size: 20vw;
+      color: rgba(201,168,76,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+      max-width: 1200px;
+    }
+
+    .about h2 {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .about p {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .about p strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .stat {
+      border-left: 1px solid rgba(201,168,76,0.3);
+      padding-left: 1.2rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .about-poster {
+      position: relative;
+    }
+
+    .poster-frame {
+      position: relative;
+      background: linear-gradient(135deg, var(--smoke) 0%, #1c1220 100%);
+      aspect-ratio: 2/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .poster-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(139,26,26,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.15) 0%, transparent 50%);
+    }
+
+    .poster-text {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .poster-text h3 {
+      font-family: var(--font-title);
+      font-size: 5rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .poster-text p {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.5em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .poster-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 70px;
+      height: 70px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-badge span:first-child {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .poster-badge span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.4rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .poster-frame::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none;
+    }
+
+    /* ───── CAST ───── */
+    .cast { background: var(--deep); }
+
+    .cast h2 {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 0.05em;
+      margin-bottom: 3.5rem;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+    }
+
+    .cast-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cast-photo {
+      aspect-ratio: 3/4;
+      background: var(--smoke);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .cast-card:hover .cast-photo { transform: scale(1.03); }
+
+    .cast-photo-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-size: 4rem;
+      color: rgba(201,168,76,0.15);
+      letter-spacing: 0.1em;
+    }
+
+    /* Each card gets a unique gradient persona */
+    .cast-card:nth-child(1) .cast-photo { background: linear-gradient(160deg, #1e1530 0%, #2d1515 100%); }
+    .cast-card:nth-child(2) .cast-photo { background: linear-gradient(160deg, #151e30 0%, #1a2520 100%); }
+    .cast-card:nth-child(3) .cast-photo { background: linear-gradient(160deg, #1e1520 0%, #301515 100%); }
+    .cast-card:nth-child(4) .cast-photo { background: linear-gradient(160deg, #201515 0%, #1e2030 100%); }
+    .cast-card:nth-child(5) .cast-photo { background: linear-gradient(160deg, #151520 0%, #202830 100%); }
+
+    .cast-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,6,8,0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .cast-card:hover .cast-overlay { opacity: 1; }
+
+    .cast-overlay-text {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .cast-info { padding: 1rem 0 0; }
+
+    .cast-name {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .cast-role {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .cast-number {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ───── TRAILER BANNER ───── */
+    .trailer-banner {
+      background: linear-gradient(135deg, var(--crimson) 0%, #3d0a0a 50%, var(--charcoal) 100%);
+      padding: 5rem 5vw;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trailer-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(201,168,76,0.03) 0px,
+        rgba(201,168,76,0.03) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+    }
+
+    .trailer-banner h2 {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+
+    .trailer-banner p {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ───── ANIMATIONS ───── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-label { animation: fadeUp 0.8s ease forwards; animation-delay: 0.2s; opacity: 0; }
+    .hero-title  { animation: fadeUp 0.9s ease forwards; animation-delay: 0.4s; opacity: 0; }
+    .hero-tagline { animation: fadeUp 0.8s ease forwards; animation-delay: 0.6s; opacity: 0; }
+    .hero-meta  { animation: fadeUp 0.8s ease forwards; animation-delay: 0.75s; opacity: 0; }
+    .btn-group  { animation: fadeUp 0.8s ease forwards; animation-delay: 0.9s; opacity: 0; }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.5rem 4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-poster { order: -1; max-width: 280px; }
+      .cast-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 5rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+      .scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">ECLIPSE</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#cast">Cast</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <div class="hero-label">Now Showing · 2025</div>
+
+      <h1 class="hero-title">
+        DARK
+        <span>ECLIPSE</span>
+      </h1>
+
+      <p class="hero-tagline">
+        "Some shadows are not cast by light — they are what remains when hope fades."
+      </p>
+
+      <div class="hero-meta">
+        <span class="hero-rating">R</span>
+        <span class="hero-year">2025</span>
+        <span class="hero-genre">Thriller · Drama · Mystery</span>
+      </div>
+
+      <div class="btn-group">
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch Trailer
+        </a>
+        <a href="#about" class="btn-secondary">Discover More</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">The Story</div>
+        <h2>About the Film</h2>
+        <p>
+          In the fractured city of <strong>Noctura</strong>, a disgraced detective stumbles upon a
+          conspiracy that reaches the highest echelons of power — one that threatens to
+          bury the truth forever beneath layers of deception and shadow.
+        </p>
+        <p>
+          <em>Dark Eclipse</em> is a relentless psychological thriller about obsession, loyalty,
+          and the price of uncovering secrets that were never meant to be found. Directed by
+          <strong>Asha Nair</strong> and written by <strong>Leon Mercer</strong>, it marks a bold new
+          voice in contemporary noir cinema.
+        </p>
+        <p>
+          Shot entirely on location in rain-swept Eastern European cities, the film's visual
+          language draws from classic noir while forging an aesthetic that feels urgently modern.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-value">142</div>
+            <div class="stat-label">Minutes Runtime</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">R</div>
+            <div class="stat-label">Rating</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">2025</div>
+            <div class="stat-label">Release Year</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">4K</div>
+            <div class="stat-label">Filmed In</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-poster">
+        <div class="poster-frame">
+          <div class="poster-text">
+            <h3>DARK<br>ECLIPSE</h3>
+            <p>A FILM BY ASHA NAIR</p>
+          </div>
+          <div class="poster-badge">
+            <span>★9.1</span>
+            <span>IMDb</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAST -->
+  <section class="cast" id="cast">
+    <div class="section-label">The Ensemble</div>
+    <h2>Featured Cast</h2>
+
+    <div class="cast-grid">
+
+      <div class="cast-card">
+        <span class="cast-number">01</span>
+        <div class="cast-photo">
+          <div class="cast-photo-inner">MV</div>
+          <div class="cast-overlay">
+            <span class="cast-overlay-text">Lead Role</span>
+          </div>
+        </div>
+        <div class="cast-info">
+          <div class="cast-name">Marcus Vane</div>
+          <div class="cast-role">Detective Cole Ashby</div>
+        </div>
+      </div>
+
+      <div class="cast-card">
+        <span class="cast-number">02</span>
+        <div class="cast-photo">
+          <div class="cast-photo-inner">IL</div>
+          <div class="cast-overlay">
+            <span class="cast-overlay-text">Supporting Lead</span>
+          </div>
+        </div>
+        <div class="cast-info">
+          <div class="cast-name">Isla Lorenz</div>
+          <div class="cast-role">Dr. Mara Voss</div>
+        </div>
+      </div>
+
+      <div class="cast-card">
+        <span class="cast-number">03</span>
+        <div class="cast-photo">
+          <div class="cast-photo-inner">DC</div>
+          <div class="cast-overlay">
+            <span class="cast-overlay-text">Antagonist</span>
+          </div>
+        </div>
+        <div class="cast-info">
+          <div class="cast-name">Dario Crane</div>
+          <div class="cast-role">Senator Elias Ward</div>
+        </div>
+      </div>
+
+      <div class="cast-card">
+        <span class="cast-number">04</span>
+        <div class="cast-photo">
+          <div class="cast-photo-inner">NR</div>
+          <div class="cast-overlay">
+            <span class="cast-overlay-text">Supporting Role</span>
+          </div>
+        </div>
+        <div class="cast-info">
+          <div class="cast-name">Nadia Roux</div>
+          <div class="cast-role">Interpol Agent Sena</div>
+        </div>
+      </div>
+
+      <div class="cast-card">
+        <span class="cast-number">05</span>
+        <div class="cast-photo">
+          <div class="cast-photo-inner">TK</div>
+          <div class="cast-overlay">
+            <span class="cast-overlay-text">Supporting Role</span>
+          </div>
+        </div>
+        <div class="cast-info">
+          <div class="cast-name">Tomás Kira</div>
+          <div class="cast-role">The Informant</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRAILER BANNER -->
+  <section class="trailer-banner" id="trailer">
+    <h2>Ready for the Darkness?</h2>
+    <p>Experience the official theatrical trailer — in cinemas from October 2025</p>
+    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Watch Official Trailer
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ECLIPSE</div>
+    <div class="footer-copy">© 2025 Dark Eclipse Productions · All Rights Reserved</div>
+    <ul class="footer-links">
+      <li><a href="#">Press Kit</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
